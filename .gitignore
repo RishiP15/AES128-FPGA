@@ -1,0 +1,22 @@
+# Icarus Verilog compiled files
+*.vvp
+*.out
+
+# GTKWave waveform files
+*.vcd
+
+# Simulation executables
+*_sim
+
+# Vivado generated files
+*.jou
+*.log
+*.str
+*.wdb
+
+# VS Code
+.vscode/
+
+# Temporary files
+*.tmp
+*.bak
