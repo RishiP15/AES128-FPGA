@@ -7,6 +7,7 @@
 
 # Simulation executables
 *_sim
+*.vvp
 
 # Vivado generated files
 *.jou
