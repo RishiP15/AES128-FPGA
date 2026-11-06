@@ -31,4 +31,4 @@ module add_round_key_tb;
         $finish;
     end
 
-endmodulecd rtl
+endmodule
