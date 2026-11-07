@@ -98,22 +98,6 @@ Expected Ciphertext:
 
     69C4E0D86A7B0430D8CDB78070B4C55A
 
-## Development Status
-
-Current progress:
-
-- [x] AES S-box
-- [x] Key Expansion
-- [x] MixColumns
-- [x] AddRoundKey
-- [x] SubBytes
-- [x] ShiftRows
-- [ ] Encryption round integration
-- [ ] AES encryption controller/FSM
-- [ ] Complete AES-128 encryption verification
-- [ ] FPGA synthesis and implementation
-- [ ] FPGA hardware testing
-
 ## Tools
 
 - Verilog HDL
