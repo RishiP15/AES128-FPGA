@@ -24,6 +24,7 @@ module aes_encrypt_tb;
     reg [127:0] expected_round_output [0:10];
 
     integer errors;
+    integer i;
 
     initial begin
 
@@ -59,52 +60,11 @@ module aes_encrypt_tb;
         // Check intermediate round states by probing internal signals
         $display("--- Round-by-Round State (after AddRoundKey) ---");
 
-        // Round 0: initial AddRoundKey
-        $display("Round  0: %h  %s", uut.state[0],
-            (uut.state[0] === expected_round_output[0]) ? "OK" : "MISMATCH");
-        if (uut.state[0] !== expected_round_output[0]) errors = errors + 1;
-
-        // Rounds 1-9
-        $display("Round  1: %h  %s", uut.round[1].ark.state_out,
-            (uut.round[1].ark.state_out === expected_round_output[1]) ? "OK" : "MISMATCH");
-        if (uut.round[1].ark.state_out !== expected_round_output[1]) errors = errors + 1;
-
-        $display("Round  2: %h  %s", uut.round[2].ark.state_out,
-            (uut.round[2].ark.state_out === expected_round_output[2]) ? "OK" : "MISMATCH");
-        if (uut.round[2].ark.state_out !== expected_round_output[2]) errors = errors + 1;
-
-        $display("Round  3: %h  %s", uut.round[3].ark.state_out,
-            (uut.round[3].ark.state_out === expected_round_output[3]) ? "OK" : "MISMATCH");
-        if (uut.round[3].ark.state_out !== expected_round_output[3]) errors = errors + 1;
-
-        $display("Round  4: %h  %s", uut.round[4].ark.state_out,
-            (uut.round[4].ark.state_out === expected_round_output[4]) ? "OK" : "MISMATCH");
-        if (uut.round[4].ark.state_out !== expected_round_output[4]) errors = errors + 1;
-
-        $display("Round  5: %h  %s", uut.round[5].ark.state_out,
-            (uut.round[5].ark.state_out === expected_round_output[5]) ? "OK" : "MISMATCH");
-        if (uut.round[5].ark.state_out !== expected_round_output[5]) errors = errors + 1;
-
-        $display("Round  6: %h  %s", uut.round[6].ark.state_out,
-            (uut.round[6].ark.state_out === expected_round_output[6]) ? "OK" : "MISMATCH");
-        if (uut.round[6].ark.state_out !== expected_round_output[6]) errors = errors + 1;
-
-        $display("Round  7: %h  %s", uut.round[7].ark.state_out,
-            (uut.round[7].ark.state_out === expected_round_output[7]) ? "OK" : "MISMATCH");
-        if (uut.round[7].ark.state_out !== expected_round_output[7]) errors = errors + 1;
-
-        $display("Round  8: %h  %s", uut.round[8].ark.state_out,
-            (uut.round[8].ark.state_out === expected_round_output[8]) ? "OK" : "MISMATCH");
-        if (uut.round[8].ark.state_out !== expected_round_output[8]) errors = errors + 1;
-
-        $display("Round  9: %h  %s", uut.round[9].ark.state_out,
-            (uut.round[9].ark.state_out === expected_round_output[9]) ? "OK" : "MISMATCH");
-        if (uut.round[9].ark.state_out !== expected_round_output[9]) errors = errors + 1;
-
-        // Round 10 (final)
-        $display("Round 10: %h  %s", ciphertext,
-            (ciphertext === expected_round_output[10]) ? "OK" : "MISMATCH");
-        if (ciphertext !== expected_round_output[10]) errors = errors + 1;
+        for (i = 0; i <= 10; i = i + 1) begin
+            $display("Round %2d: %h  %s", i, uut.state[i],
+                (uut.state[i] === expected_round_output[i]) ? "OK" : "MISMATCH");
+            if (uut.state[i] !== expected_round_output[i]) errors = errors + 1;
+        end
 
         $display("");
         $display("----------------------------------------------------------");
