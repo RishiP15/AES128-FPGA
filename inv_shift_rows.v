@@ -1,9 +1,10 @@
+
 module inv_shift_rows (
     input  wire [127:0] state_in,
     output wire [127:0] state_out
 );
 
-    // AES state bytes
+    // Extract bytes from the AES state
     wire [7:0] b0  = state_in[127:120];
     wire [7:0] b1  = state_in[119:112];
     wire [7:0] b2  = state_in[111:104];
@@ -24,27 +25,12 @@ module inv_shift_rows (
     wire [7:0] b14 = state_in[15:8];
     wire [7:0] b15 = state_in[7:0];
 
-    // ---------------------------------------------------------
-    // InvShiftRows
-    //
-    // Row 0: no shift
-    // Row 1: shift right by 1
-    // Row 2: shift right by 2
-    // Row 3: shift right by 3
-    // ---------------------------------------------------------
-
+    // Correct AES Inverse ShiftRows
     assign state_out = {
-        // Row 0
-        b0, b1, b2, b3,
-
-        // Row 1
-        b7, b4, b5, b6,
-
-        // Row 2
-        b10, b11, b8, b9,
-
-        // Row 3
-        b13, b14, b15, b12
+        b0,  b13, b10, b7,
+        b4,  b1,  b14, b11,
+        b8,  b5,  b2,  b15,
+        b12, b9,  b6,  b3
     };
 
 endmodule
